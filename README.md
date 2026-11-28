@@ -3,7 +3,11 @@
 Ryth Dasgupta's personal website — a [Jekyll](https://jekyllrb.com/) site that
 GitHub Actions builds and deploys on every push to `main`.
 
-**You never edit HTML.** Everything is Markdown files and one settings file.
+**The easy way: the editor.** Run `./bin/editor` and it opens in your browser.
+Write on the left and see the real site on the right. Images, drafts and
+publishing are all buttons. See [§18](#18-the-editor).
+
+Or edit the files directly. Everything is Markdown files and one settings file:
 
 ```bash
 ./bin/newpost "What Model Identifiability Actually Means"   # new blog post
@@ -39,6 +43,7 @@ trick, the project↔post slug link, why projects have no pages).
 | Change fonts, colours, spacing, layout | [§13](#13-visual-design) | `css/style.css` |
 | Preview before publishing | [§14](#14-preview-locally) | — |
 | Publish | [§15](#15-publish) | — |
+| Do any of the above with buttons instead | [§18](#18-the-editor) | `./bin/editor` |
 
 **The one concept to understand first:** blog posts and research projects are
 **two separate things.**
@@ -116,7 +121,10 @@ left out of the built site entirely — no page, no card:
 published: false
 ```
 
-Delete that line when you're ready to publish. A **future `date:`** also keeps a
+Delete that line when you're ready to publish. In the editor this is the
+**Draft / Live** switch. Drafts still show in the local preview (`jekyll serve
+--unpublished`, which the editor runs), marked with a yellow "Draft" tag, but
+GitHub's build leaves them out, so they never appear on the live site. A **future `date:`** also keeps a
 post unpublished until that date passes (both verified). A third option is a
 `_drafts/` folder, which Jekyll ignores unless you run `jekyll serve --drafts`.
 
@@ -160,9 +168,10 @@ installed** — if you want LaTeX, ask and it can be added.
 ./bin/newproject "Neural Decoding of Reach Intent"
 ```
 
-That creates `_projects/neural-decoding-of-reach-intent.md`. Projects are
-**front matter only** — they render as cards on the Research page and have **no
-page of their own**, so leave the body empty.
+That creates `_projects/neural-decoding-of-reach-intent.md`. Projects render
+as cards on the Research page and have **no page of their own**. The details
+go in the front matter, and the card's description is the **body** of the file,
+written like a blog post (Markdown or HTML; a blank line starts a new paragraph).
 
 ```yaml
 ---
@@ -171,7 +180,6 @@ order: 5
 pi: "Prof. Jane Doe"                              # optional, see below
 pi_url: "https://example.org/doe-lab"             # optional
 organisation: "University of Somewhere"           # optional
-description: "One or two sentences — the teaser shown on the Research card."
 thumbnail: /assets/img/reach-decoding.png
 post: what-model-identifiability-actually-means   # optional, see §6
 links:                                            # all keys optional
@@ -180,13 +188,15 @@ links:                                            # all keys optional
   github: "https://github.com/rythdg/reach-decoder"
   website: "https://example.org"
 ---
+
+The description shown on the card. *Species names* in italics, links, and
+several paragraphs all work.
 ```
 
 | Field | Required? | What it does |
 |---|---|---|
 | `title` | **yes** | Card heading |
 | `order` | **yes** | Position on the page, ascending. Number in tens (`10`, `20`, …); `newproject` assigns the highest existing number + 10 |
-| `description` | **yes** | The card teaser. Inline HTML allowed (e.g. `<em>` for species names); a blank line inside the quotes starts a new paragraph |
 | `pi` | no | Supervisor's name. Shown as "Lab of …" in grey under the title |
 | `pi_url` | no | Makes the `pi` name a quiet link (faint underline, darkens on hover) |
 | `organisation` | no | Institute or company, shown after the PI as "· …", or alone if there's no `pi` |
@@ -340,9 +350,26 @@ with a `/`:
 thumbnail: /assets/img/my-photo.jpg
 ```
 
-- Any format (`.jpg`, `.png`, `.svg`) and any size works.
-- **Card thumbnails** are cropped by CSS to a 90×90 square on desktop and a
-  full-width 160px-tall strip on mobile, so roughly square images look best.
+- Any format (`.jpg`, `.png`, `.svg`) works. Keep photos under ~2000px wide;
+  the editor scales larger uploads down for you, keeping their shape.
+- **Card thumbnails** are fitted to the 90px column without cropping.
+- **Images in a page or post** use one pattern, which the editor's Image
+  button writes for you. Text never wraps around them, and they keep their
+  shape:
+
+  ```html
+  <figure class="img center" style="width: 60%">
+    <img src="/assets/img/photo.jpg" alt="What it shows">
+    <figcaption>Optional credit, shown small at the bottom right</figcaption>
+  </figure>
+  ```
+
+  `width` is a share of the text column; `left`, `center` or `right` places
+  it. `img wide` instead makes it a little wider than the text. Add
+  `class="inverted"` to the `<img>` to invert its colours.
+- A page's **header image** (above its title, like Home's) is the `header:`
+  front matter: the same `<figure>` HTML, set with the editor's Header image
+  field.
 - **In-post figures** are capped at the text column width and scale down
   responsively — see [§3](#3-inside-a-post-figures-references-code).
 - `thumb-1.svg` … `thumb-4.svg` are the grey numbered placeholders. Delete them
@@ -355,12 +382,15 @@ framework, no build step beyond Jekyll.
 
 Current design language, so you know what you're changing: PT Sans (loaded via
 `@import` at the top of the file), white background, black text, headings
-left-aligned, body paragraphs justified, nav centered, content column capped at
-`680px` and centered, with responsive breakpoints at `600px` and `480px`.
+left-aligned, body paragraphs justified, nav centered, content column 700px
+wide and centered, with responsive breakpoints at `600px` and `480px`.
+
+The accent colour, link colour, text size and text width are variables at the
+top of the file (`:root`). The editor's **Style** button changes them.
 
 Useful landmarks in the file: `header nav` (the nav bar), `main` (the content
-column width), `.research-block` / `.blog-block` (cards), `.post-figure`
-(figures), `.references-list`, `footer`.
+column width), `.research-block` / `.blog-block` (cards), `.img`
+(images), `.post-figure` (figures from `figure.html`), `.references-list`, `footer`.
 
 If you change a card's markup, keep the class names — the includes in
 `_includes/` and these CSS rules are a matched pair.
@@ -460,9 +490,37 @@ Shared chrome (nav, footer, `<head>`) exists **only** in
 `_layouts/default.html`. Unlike the old version of this site, there is no
 duplicated markup to keep in sync across pages.
 
-## 18. Optional: a GUI instead of files
+## 18. The editor
 
-Everything above assumes editing files. If you'd rather have a drag-and-drop
-admin UI — particularly for uploading images without touching Git — Decap CMS
-(free, open-source) fits this exact structure and is built for Jekyll's
-front-matter model. It hasn't been set up; ask if you want it.
+```bash
+./bin/editor
+```
+
+That opens the editor at <http://127.0.0.1:4001/_editor/>. Stop it with
+Ctrl+C in the terminal. It needs nothing beyond what the site already uses
+(Python 3, Ruby and Jekyll).
+
+- **Left:** every page, blog post and research project. **+ New** creates a
+  post or project as a draft.
+- **Middle:** the title, a **Draft / Live** switch, the item's details (dates,
+  thumbnails, links, PI…), a formatting toolbar, and the text. Changes save
+  automatically a moment after you stop typing.
+- **Right:** the real site, drafts included, reloading after each save.
+  **Write / Split / Preview** chooses what to show.
+- **Image** inserts a picture (pick one, upload, or drop files in), with width,
+  alignment, caption, credit link and invert. Put the cursor on an existing
+  image and the button becomes **Edit image**.
+- **Style** changes the accent colour, link colour, text size and text width.
+- **Publish** lists what changed since the last publish. Tick what should go
+  live, add a note, and it commits and pushes to GitHub. Files over 5 MB start
+  unticked.
+- **Delete** moves a post or project to a `.trash/` folder in the site (not
+  published), so it can be recovered.
+
+How it works, for maintenance: `editor/server.py` (Python, standard library
+only) reads and writes the same files described above, runs `jekyll serve
+--unpublished` for the preview, and passes the preview through on port 4001.
+`editor/index.html`, `editor.css` and `editor.js` are the page, with no
+libraries or build step. The Details fields for each kind of item are the
+`FIELDS` list at the top of `editor.js`; add a line there to edit a new front
+matter key. `editor/` is excluded from the site build.

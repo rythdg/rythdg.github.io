@@ -8,7 +8,7 @@ Markup must stay in sync with the .blog-block rules in css/style.css.
   <img class="block-thumb" src="{{ include.post.thumbnail | relative_url }}" alt="">
   {%- endif %}
   <div class="block-content">
-    <h2>{{ include.post.title }}</h2>
+    <h2>{{ include.post.title }}{% if include.post.published == false %} <span class="draft-tag">Draft</span>{% endif %}</h2>
     <p>{{ include.post.description }}</p>
   </div>
 </a>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site editor</title>
+  <link rel="stylesheet" href="/_editor/editor.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong class="brand">Site editor</strong>
+    <span id="build-state" class="build-state"></span>
+    <span class="spacer"></span>
+    <div class="segmented" id="view-mode" title="What to show">
+      <button data-mode="write">Write</button>
+      <button data-mode="split">Split</button>
+      <button data-mode="preview">Preview</button>
+    </div>
+    <a class="btn" href="http://127.0.0.1:4000/" target="_blank" title="The full local preview, drafts included">Open preview</a>
+    <a class="btn" id="live-link" href="#" target="_blank" title="The public website">Live site</a>
+    <button class="btn" id="btn-style">Style</button>
+    <button class="btn primary" id="btn-publish">Publish</button>
+  </header>
+
+  <div class="app">
+    <nav class="sidebar" id="sidebar"></nav>
+
+    <main class="workspace" id="workspace">
+      <div class="empty" id="empty">Choose a page, blog post or research project on the left.</div>
+
+      <section class="editor" id="editor" hidden>
+        <div class="editor-head">
+          <input id="title" class="title" placeholder="Title" autocomplete="off">
+          <div class="editor-meta">
+            <div class="segmented" id="status" title="Drafts show only in the preview, never on the live site">
+              <button data-draft="true">Draft</button>
+              <button data-draft="false">Live</button>
+            </div>
+            <span id="save-state" class="muted"></span>
+            <span class="spacer"></span>
+            <button class="text-btn danger" id="btn-delete">Delete</button>
+          </div>
+          <details id="details" open>
+            <summary>Details</summary>
+            <div id="fields" class="fields"></div>
+          </details>
+        </div>
+
+        <div class="toolbar" id="toolbar">
+          <button data-cmd="bold" title="Bold (⌘B)"><b>B</b></button>
+          <button data-cmd="italic" title="Italic (⌘I)"><i>I</i></button>
+          <select data-cmd="size" title="Text size of the selection">
+            <option value="">Text size</option>
+            <option value="12px">Smaller (12)</option>
+            <option value="14px">Small (14)</option>
+            <option value="18px">Large (18)</option>
+            <option value="20px">Larger (20)</option>
+            <option value="24px">Big (24)</option>
+            <option value="32px">Huge (32)</option>
+          </select>
+          <span class="sep"></span>
+          <button data-cmd="h2" title="Section heading">Heading</button>
+          <button data-cmd="h3" title="Smaller heading">Subheading</button>
+          <button data-cmd="ul" title="Bulleted list">• List</button>
+          <button data-cmd="ol" title="Numbered list">1. List</button>
+          <button data-cmd="quote" title="Quote">“ Quote</button>
+          <span class="sep"></span>
+          <button data-cmd="link" title="Link (⌘K)">Link</button>
+          <button data-cmd="image" id="btn-image" title="Insert an image, or edit the one under the cursor">Image</button>
+        </div>
+
+        <textarea id="body" spellcheck="true" placeholder="Start writing…"></textarea>
+      </section>
+
+      <section class="preview" id="preview-pane">
+        <iframe id="preview" title="Preview of the site"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <!-- Image: pick, upload, size, align and caption. -->
+  <dialog id="image-dialog" class="dialog wide">
+    <form method="dialog">
+      <h2 id="image-heading">Image</h2>
+      <div class="image-layout">
+        <div>
+          <label class="btn upload">Upload image… <input type="file" id="image-upload" accept="image/*" multiple hidden></label>
+          <span class="muted">or drop image files here</span>
+          <div class="library" id="library"></div>
+        </div>
+        <div class="image-options">
+          <div class="mini-page" id="mini-page" title="How it sits in the text column">
+            <div class="mini-line"></div><div class="mini-line short"></div>
+            <img id="mini-image" alt="">
+            <div class="mini-line"></div><div class="mini-line"></div><div class="mini-line short"></div>
+          </div>
+          <div class="placement">
+            <label>Width <span id="img-width-out" class="muted"></span>
+              <input type="range" id="img-width" min="10" max="100" step="5">
+            </label>
+            <div class="segmented" id="img-align">
+              <button type="button" data-align="left">Left</button>
+              <button type="button" data-align="center">Centre</button>
+              <button type="button" data-align="right">Right</button>
+            </div>
+            <label class="check"><input type="checkbox" id="img-wide"> A little wider than the text</label>
+            <label>Caption or credit <input id="img-caption" placeholder="Optional, shown small at the bottom right"></label>
+            <label>Caption link <input id="img-link" placeholder="https://… (optional)"></label>
+            <label>Description for screen readers <input id="img-alt" placeholder="What the image shows"></label>
+            <label class="check"><input type="checkbox" id="img-invert"> Invert colours</label>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" value="ok" id="image-ok">Insert</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Link -->
+  <dialog id="link-dialog" class="dialog">
+    <form method="dialog" class="stack">
+      <h2>Link</h2>
+      <label>Text <input id="link-text"></label>
+      <label>Address <input id="link-url" placeholder="https://…"></label>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" value="ok">Insert link</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Ask for a title (new post or project) -->
+  <dialog id="ask-dialog" class="dialog">
+    <form method="dialog" class="stack">
+      <h2 id="ask-heading"></h2>
+      <label>Title <input id="ask-input" required></label>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" value="ok">Create draft</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Site-wide style -->
+  <dialog id="style-dialog" class="dialog">
+    <form method="dialog" class="stack">
+      <h2>Style</h2>
+      <label>Accent colour (hover, highlights)
+        <span class="colour-row"><input type="color" id="style-accent"><input id="style-accent-text"></span>
+      </label>
+      <label>Link colour
+        <span class="colour-row"><input type="color" id="style-link"><input id="style-link-text"></span>
+      </label>
+      <label>Text size (px) <input type="number" id="style-size" min="12" max="24"></label>
+      <label>Text column width (px) <input type="number" id="style-width" min="400" max="1200" step="10"></label>
+      <p class="error" id="style-error"></p>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" value="ok">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Publish -->
+  <dialog id="publish-dialog" class="dialog wide-ish">
+    <form method="dialog" class="stack">
+      <h2>Publish to the live site</h2>
+      <div id="publish-body"></div>
+      <div class="dialog-actions" id="publish-actions">
+        <button class="btn" value="cancel" formnovalidate>Close</button>
+        <button class="btn primary" value="ok" id="publish-ok">Publish</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/_editor/editor.js"></script>
+</body>
+</html>

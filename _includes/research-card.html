@@ -26,7 +26,7 @@ Markup must stay in sync with the .research-block rules in css/style.css.
     {%- endif %}
 {%- endcapture -%}
 {%- assign card_links = card_links | strip -%}
-<section class="research-block">
+<section class="research-block" id="{{ include.project.slug }}">
   {%- comment -%} Left column: thumbnail with the card's links stacked under it.
   Omitted entirely when a card has neither. {%- endcomment -%}
   {%- if include.project.thumbnail or card_links != "" %}
@@ -42,7 +42,7 @@ Markup must stay in sync with the .research-block rules in css/style.css.
   </div>
   {%- endif %}
   <div class="block-content">
-    <h2>{{ include.project.title }}</h2>
+    <h2>{{ include.project.title }}{% if include.project.published == false %} <span class="draft-tag">Draft</span>{% endif %}</h2>
     {%- comment -%} Affiliation line: "Lab of <PI> · <organisation>". Either
     part may be omitted; the PI's name links to pi_url when one is given.
     {%- endcomment -%}
@@ -55,10 +55,7 @@ Markup must stay in sync with the .research-block rules in css/style.css.
       {{- include.project.organisation -}}
     </p>
     {%- endif %}
-    {%- comment -%} A blank line inside the quoted YAML description becomes a
-    newline; render each one as a paragraph break. {%- endcomment -%}
-    {%- capture newline %}
-{% endcapture %}
-    <p>{{ include.project.description | strip | replace: newline, "</p><p>" }}</p>
+    {%- comment -%} The description is the body of the project's file. {%- endcomment %}
+    {{ include.project.content }}
   </div>
 </section>

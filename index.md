@@ -1,6 +1,11 @@
 ---
 layout: page
 title: Home
+header: |
+  <figure class="img wide">
+    <img class="inverted" src="/assets/img/BRAIN_2023_third_place_winner_Memory-lanes_Ard.jpeg" alt="Memory Lanes: coloured white-matter fibre tracts inside a translucent brain">
+    <figcaption><a href="https://www.nih.gov/sites/default/files/2026-04/BRAIN_2023_third_place_winner_Memory-lanes_Ard.jpg" target="_blank" rel="noopener">Memory Lanes, Tyler Ard, NIH 2023</a> (inverted)</figcaption>
+  </figure>
 ---
 
 Hello! Welcome to my digital footprint.
@@ -32,3 +37,7 @@ In 2025, I played one of the most important characters in a ground breaking [TV 
 It is a constant battle to justify to my friends why I gave up this seismic career path in favour of science.
 
 Less excitingly, I was born in Mumbai, and love the beach during low tides; I used to play the guitar, can still sometimes pretend to play it; I love the idea of having an identifiable writing voice, which I hope to develop here.
+
+<figure class="img wide">
+  <img src="/assets/img/ryth-beach.jpg" alt="Ryth at the beach at sunset">
+</figure>

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Open the site editor in your browser (with a live preview of the site).
+#   ./bin/editor
+# Stop it with Ctrl+C.
+cd "$(dirname "${BASH_SOURCE[0]}")/.." && exec python3 editor/server.py "$@"

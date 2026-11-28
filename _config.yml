@@ -48,3 +48,4 @@ exclude:
   - bin/
   - vendor/
   - .github/
+  - editor/
