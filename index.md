@@ -1,6 +1,6 @@
 ---
-layout: page
-title: Home
+layout: "page"
+title: "Home"
 header: |
   <figure class="img wide">
     <img class="inverted" src="/assets/img/BRAIN_2023_third_place_winner_Memory-lanes_Ard.jpeg" alt="Memory Lanes: coloured white-matter fibre tracts inside a translucent brain">
@@ -34,7 +34,7 @@ I am best known amongst my friends as Bollywood megastar Ranveer Singh's body do
 
 In 2025, I played one of the most important characters in a ground breaking [TV Ad for sofas](https://www.youtube.com/watch?v=spdVH6Lqnr0) as Ranveer Singh's hands. I had the difficult and nuanced job of gently caressing furniture for about 12 hours on set. The director said I am a natural.
 
-It is a constant battle to justify to my friends why I gave up this seismic career path in favour of science.
+It is a constant battle to justify to people why I gave up this seismic career path in favour of science.
 
 Less excitingly, I was born in Mumbai, and love the beach during low tides; I used to play the guitar, can still sometimes pretend to play it; I love the idea of having an identifiable writing voice, which I hope to develop here.
 
