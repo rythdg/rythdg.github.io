@@ -497,7 +497,9 @@ duplicated markup to keep in sync across pages.
 ```
 
 That opens the editor at <http://127.0.0.1:4001/_editor/>. Stop it with
-Ctrl+C in the terminal. It needs nothing beyond what the site already uses
+Ctrl+C in the terminal. Or click **Ryth's Website Editor** in the Dock
+(`~/Applications`): it starts the editor in a Terminal window, or just opens
+the page if it's already running. It needs nothing beyond what the site already uses
 (Python 3, Ruby and Jekyll).
 
 - **Left:** every page, blog post and research project. **+ New** creates a
