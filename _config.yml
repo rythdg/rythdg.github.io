@@ -1,7 +1,25 @@
 title: Ryth Dasgupta
 author: Ryth Dasgupta
 email: dasgupta.ryth@gmail.com
-description: Computational biology, neural engineering, and AI.
+# Shown in the browser tab on Home, after the name.
+tagline: Computational Neuroscience
+# What search engines show for a page that has no description of its own.
+# Keep it to about 155 characters.
+description: Ryth Dasgupta is a computational neuroscientist at NCBS Bangalore, building tools and models to understand multi-scale emergent phenomena in the brain.
+
+# Who the site is about, for search engines (structured data on Home).
+person:
+  job_title: Computational Neuroscientist
+  affiliation: National Centre for Biological Sciences (NCBS), Bengaluru
+  topics:
+    - Computational neuroscience
+    - Synaptic signalling
+    - Multi-scale modelling
+    - Systems biology
+    - Biophysics
+  profiles:
+    - https://github.com/rythdg
+    - https://www.linkedin.com/in/ryth-dasgupta-240235212
 url: https://rythdg.github.io
 baseurl: ""
 
@@ -15,6 +33,9 @@ kramdown:
   hard_wrap: true
 
 permalink: /posts/:title/
+
+plugins:
+  - jekyll-sitemap
 
 # Research entries. Data only — projects are cards on /research/, not pages of
 # their own, so output is off. A project optionally points at a blog post via

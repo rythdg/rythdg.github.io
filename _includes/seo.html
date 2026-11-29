@@ -1,0 +1,33 @@
+{%- comment -%}
+What search engines and link previews read. The description is the page's
+`description` (a post's teaser, or a page's "Search summary" in the editor),
+falling back to the one in _config.yml. The Home page also says who the site
+is about (schema.org structured data), using `person:` in _config.yml.
+{%- endcomment -%}
+{%- if page.url == "/" -%}
+  {%- assign seo_title = site.title | append: " · " | append: site.tagline -%}
+{%- else -%}
+  {%- assign seo_title = page.title | append: " | " | append: site.title -%}
+{%- endif -%}
+{%- assign seo_description = page.description | default: site.description | strip_html | normalize_whitespace -%}
+  <title>{{ seo_title }}</title>
+  <meta name="description" content="{{ seo_description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ seo_title | escape }}">
+  <meta property="og:description" content="{{ seo_description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {%- if page.url == "/" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ site.author | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }},
+    "jobTitle": {{ site.person.job_title | jsonify }},
+    "affiliation": { "@type": "Organization", "name": {{ site.person.affiliation | jsonify }} },
+    "knowsAbout": {{ site.person.topics | jsonify }},
+    "sameAs": {{ site.person.profiles | jsonify }}
+  }
+  </script>
+  {%- endif %}

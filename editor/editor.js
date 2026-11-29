@@ -9,10 +9,13 @@ const $ = (selector) => document.querySelector(selector);
 // Fields shown under "Details" for each kind of item. A dotted key such as
 // "links.website" is a nested value. Front matter not listed here is kept.
 const FIELDS = {
-  page: [{ key: "header", label: "Header image", kind: "figure" }],
+  page: [
+    { key: "description", label: "Search summary", kind: "textarea", hint: "What search engines show under the page title. About 155 characters." },
+    { key: "header", label: "Header image", kind: "figure" },
+  ],
   post: [
     { key: "date", label: "Date", kind: "date" },
-    { key: "description", label: "Teaser on the Blog page", kind: "textarea" },
+    { key: "description", label: "Teaser on the Blog page", kind: "textarea", hint: "Also what search engines show for this post" },
     { key: "thumbnail", label: "Thumbnail", kind: "image" },
     { key: "tags", label: "Tags", kind: "tags", hint: "Separate with commas" },
     { key: "references", label: "References", kind: "references" },
