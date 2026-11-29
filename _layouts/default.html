@@ -21,5 +21,8 @@
   {%- if page.layout == "post" %}
   <script src="{{ '/assets/js/post-back.js' | relative_url }}"></script>
   {%- endif %}
+  {%- if jekyll.environment == "production" %}
+  <script data-goatcounter="https://rythdg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  {%- endif %}
 </body>
 </html>
