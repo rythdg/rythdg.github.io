@@ -20,7 +20,7 @@ In a word, I am a computational neuroscientist at NCBS Bangalore, working on mod
 
 ## Professionally,
 
-I am interested in building tools and models to understand multi-scale emergent phenomena in the brain. What I intend to work on in the long-term is bridging spatial and temporal scales in the brain to understand how molecules affect neuronal properties, how neurons impact their circuits, and how circuits constrain the computations that the brain can perform. 
+I am interested in building tools and models to understand multi-scale emergent phenomena in the brain. In the long-term, my goal is bridging spatial and temporal scales in the brain to understand how molecules affect neuronal properties, how neurons impact their circuits, and how circuits constrain the computations that the brain can perform. 
 
 Currently, I am working at the <a href="https://www.ncbs.res.in/faculty/bhalla" target="_blank" rel="noopener">Bhalla Lab</a> at the National Centre for Biological Sciences, and my research involves creating models for biochemical signalling in the brain, to understand how ageing, and neurodegenerative diseases affect brain chemistry.
 
