@@ -324,7 +324,7 @@ details summary {
 .fields input,
 .fields textarea,
 .fields select,
-.stack input,
+.stack input:not([type="checkbox"]),
 .image-options input:not([type="checkbox"], [type="range"]) {
   width: 100%;
   padding: 0.42rem 0.55rem;

@@ -722,15 +722,16 @@ const styleDialog = $("#style-dialog");
 
 async function openStyle() {
   const settings = await api.get("settings");
-  $("#style-accent").value = $("#style-accent-text").value = settings.accent;
-  $("#style-link").value = $("#style-link-text").value = settings.link;
+  for (const name of COLOUR_SETTINGS) $(`#style-${name}`).value = $(`#style-${name}-text`).value = settings[name];
   $("#style-size").value = parseInt(settings.textSize, 10);
   $("#style-width").value = parseInt(settings.textWidth, 10);
   $("#style-error").textContent = "";
   styleDialog.showModal();
 }
 
-for (const name of ["accent", "link"]) {
+const COLOUR_SETTINGS = ["accent", "linkHover", "muted"];
+
+for (const name of COLOUR_SETTINGS) {
   $(`#style-${name}`).addEventListener("input", (e) => ($(`#style-${name}-text`).value = e.target.value));
   $(`#style-${name}-text`).addEventListener("input", (e) => {
     if (/^#[0-9a-f]{6}$/i.test(e.target.value.trim())) $(`#style-${name}`).value = e.target.value.trim();
@@ -741,8 +742,7 @@ styleDialog.querySelector("button[value=ok]").addEventListener("click", async (e
   event.preventDefault();
   try {
     const saved = await api.post("settings", {
-      accent: $("#style-accent-text").value.trim(),
-      link: $("#style-link-text").value.trim(),
+      ...Object.fromEntries(COLOUR_SETTINGS.map((name) => [name, $(`#style-${name}-text`).value.trim()])),
       textSize: `${$("#style-size").value}px`,
       textWidth: `${$("#style-width").value}px`,
     });
@@ -781,7 +781,7 @@ async function openPublish() {
         el("input", { type: "checkbox", value: file.path, checked: !big }),
         el("span", { class: "what" }, [
           titleOf(file.path) || file.path.split("/").pop(),
-          el("span", { class: "path" }, file.path),
+          file.path.includes("/") || titleOf(file.path) ? el("span", { class: "path" }, file.path) : null,
         ]),
         big ? el("span", { class: "tag big", title: "Large files slow the site down" }, `${(file.size / 1e6).toFixed(1)} MB`) : null,
         el("span", { class: "tag" }, file.status),

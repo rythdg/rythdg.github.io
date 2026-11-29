@@ -256,7 +256,9 @@ def save_upload(name, data):
 
 # --- Site-wide style (variables at the top of css/style.css) ----------------
 
-SETTINGS = {"accent": "--accent", "link": "--link", "textSize": "--text-size", "textWidth": "--text-width"}
+SETTINGS = {"accent": "--accent", "linkHover": "--link-hover", "muted": "--muted",
+            "textSize": "--text-size", "textWidth": "--text-width"}
+COLOURS = ("accent", "linkHover", "muted")
 COLOUR = re.compile(r"#[0-9a-fA-F]{6}")
 PIXELS = re.compile(r"\d{1,4}px")
 
@@ -270,7 +272,7 @@ def save_settings(data):
     css = CSS_FILE.read_text()
     for key, var in SETTINGS.items():
         value = str(data.get(key, "")).strip()
-        valid = COLOUR if key in ("accent", "link") else PIXELS
+        valid = COLOUR if key in COLOURS else PIXELS
         if not valid.fullmatch(value):
             raise ValueError(f"Not a valid value for {key}: {value!r}")
         css = re.sub(rf"({var}:\s*)[^;]+;", rf"\g<1>{value};", css, count=1)

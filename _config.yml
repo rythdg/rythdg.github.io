@@ -7,6 +7,9 @@ tagline: Computational Neuroscience
 # Keep it to about 155 characters.
 description: Ryth Dasgupta is a computational neuroscientist at NCBS Bangalore, building tools and models to understand multi-scale emergent phenomena in the brain.
 
+# Proves to Google Search Console that this site is yours. Keep it.
+google_site_verification: IaN4dHbdz9MVJhetdtKkcXb19yE5naF5H8DZkpWqBI0
+
 # Who the site is about, for search engines (structured data on Home).
 person:
   job_title: Computational Neuroscientist
