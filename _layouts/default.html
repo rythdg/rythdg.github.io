@@ -9,6 +9,9 @@
   <link rel="apple-touch-icon" href="{{ '/assets/icons/apple-touch-icon.png' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
+  {%- if content contains '\(' or content contains '\[' %}
+  {% include math.html %}
+  {%- endif %}
 </head>
 <body>
   {%- include nav.html %}

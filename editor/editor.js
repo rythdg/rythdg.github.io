@@ -438,6 +438,8 @@ function runCommand(cmd, value) {
       return insertLink();
     case "image":
       return insertOrEditImage();
+    case "math":
+      return insertOrEditMath();
   }
 }
 
@@ -550,8 +552,118 @@ function insertOrEditImage(initial = {}) {
   });
 }
 
-function updateImageButton() {
+function updateCursorButtons() {
   $("#btn-image").textContent = current && imageAtCursor() ? "Edit image" : "Image";
+  $("#btn-math").textContent = current && mathAtCursor() ? "∑ Edit equation" : "∑ Equation";
+}
+
+// ---------------------------------------------------------------- equations
+
+// LaTeX, typeset on the site by KaTeX (_includes/math.html). Markdown uses
+// $$…$$: inline inside a sentence, centred when it is a paragraph of its own.
+// .html pages use \( \) inline and \[ \] centred.
+const MATH = {
+  md: /\$\$([\s\S]+?)\$\$/g,
+  html: /\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)/g,
+};
+
+const MATH_SNIPPETS = [
+  String.raw`\frac{a}{b}`, "x_{i}", "x^{2}", String.raw`\sqrt{x}`, String.raw`\sum_{i=1}^{n}`,
+  String.raw`\int_{a}^{b}`, String.raw`\frac{dV}{dt}`, String.raw`\partial`, String.raw`\alpha`,
+  String.raw`\beta`, String.raw`\tau`, String.raw`\Delta`, String.raw`\cdot`, String.raw`\approx`,
+  String.raw`\leq`, String.raw`\to`,
+];
+
+// Blank lines (or the start or end of the text) on both sides.
+function isOwnParagraph(text, start, end) {
+  const before = text.slice(0, start).replace(/[ \t]+$/, "");
+  const after = text.slice(end).replace(/^[ \t]+/, "");
+  return (!before.trim() || before.endsWith("\n\n")) && (!after.trim() || after.startsWith("\n\n"));
+}
+
+// The equation under the cursor, if any.
+function mathAtCursor() {
+  const { value, selectionStart: pos } = body;
+  for (const match of value.matchAll(isHtml() ? MATH.html : MATH.md)) {
+    const start = match.index;
+    const end = start + match[0].length;
+    if (start > pos) break;
+    if (pos <= end) {
+      const display = isHtml() ? match[0].startsWith("\\[") : isOwnParagraph(value, start, end);
+      return { start, end, data: { latex: (match[1] ?? match[2]).trim(), display } };
+    }
+  }
+  return null;
+}
+
+function mathMarkup({ latex, display }) {
+  latex = latex.trim().replace(/\{(?=[{%])/g, "{ "); // Jekyll would read "{{" and "{%" as its own tags
+  if (!display) latex = latex.replace(/\s*\n\s*/g, " ");
+  if (isHtml()) return display ? `\\[${latex}\\]` : `\\(${latex}\\)`;
+  return display ? `$$\n${latex}\n$$` : `$$${latex}$$`;
+}
+
+function renderMath(latex, target, displayMode) {
+  if (!window.katex) return (target.textContent = "The preview needs an internet connection.");
+  katex.render(latex, target, { displayMode, throwOnError: true });
+}
+
+function renderMathPreview() {
+  const latex = $("#math-input").value.trim();
+  const preview = $("#math-preview");
+  preview.classList.remove("error");
+  $("#math-ok").disabled = !latex;
+  if (!latex) return (preview.textContent = "");
+  try {
+    renderMath(latex, preview, $("#math-display").checked);
+  } catch (error) {
+    preview.classList.add("error");
+    preview.textContent = error.message.replace(/^KaTeX parse error: /, "");
+  }
+}
+
+// Quick-insert buttons above the LaTeX box, each showing its typeset symbol.
+function renderMathSnippets() {
+  const box = $("#math-snippets");
+  if (box.childElementCount) return;
+  for (const snippet of MATH_SNIPPETS) {
+    const button = el("button", { type: "button", title: snippet });
+    try {
+      renderMath(snippet, button, false);
+    } catch {
+      button.textContent = snippet;
+    }
+    button.addEventListener("click", () => {
+      const input = $("#math-input");
+      input.focus();
+      if (!document.execCommand("insertText", false, snippet)) {
+        input.setRangeText(snippet, input.selectionStart, input.selectionEnd, "end");
+      }
+      renderMathPreview();
+    });
+    box.append(button);
+  }
+}
+
+async function insertOrEditMath() {
+  const found = mathAtCursor();
+  const { selectionStart, selectionEnd, value } = body;
+  const o = found ? found.data : { latex: value.slice(selectionStart, selectionEnd), display: false };
+  const dialog = $("#math-dialog");
+  $("#math-heading").textContent = found ? "Edit equation" : "Insert equation";
+  $("#math-ok").textContent = found ? "Update" : "Insert";
+  $("#math-input").value = o.latex;
+  $("#math-display").checked = o.display;
+  renderMathSnippets();
+  renderMathPreview();
+  dialog.showModal();
+  $("#math-input").focus();
+  if (!(await closeOnOk(dialog))) return body.focus();
+  const chosen = { latex: $("#math-input").value, display: $("#math-display").checked };
+  if (!chosen.latex.trim()) return body.focus();
+  const [start, end] = found ? [found.start, found.end] : [selectionStart, selectionEnd];
+  if (chosen.display) insertBlock(start, end, mathMarkup(chosen));
+  else replaceRange(start, end, mathMarkup(chosen));
 }
 
 // ---------------------------------------------------------------- image dialog
@@ -837,7 +949,14 @@ body.addEventListener("input", () => {
   markDirty();
 });
 
-for (const type of ["click", "keyup"]) body.addEventListener(type, updateImageButton);
+for (const type of ["click", "keyup"]) body.addEventListener(type, updateCursorButtons);
+
+$("#math-input").addEventListener("input", renderMathPreview);
+$("#math-display").addEventListener("change", renderMathPreview);
+$("#math-input").addEventListener("keydown", (e) => {
+  // ⌘Enter inserts the equation (plain Enter starts a new line of LaTeX).
+  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) $("#math-dialog form").requestSubmit($("#math-ok"));
+});
 
 $("#toolbar").addEventListener("click", (e) => {
   const button = e.target.closest("button[data-cmd]");
@@ -868,9 +987,9 @@ document.addEventListener("keydown", (e) => {
   if (key === "s") {
     e.preventDefault();
     saveNow();
-  } else if (document.activeElement === body && ["b", "i", "k"].includes(key)) {
+  } else if (document.activeElement === body && ["b", "i", "k", "e"].includes(key)) {
     e.preventDefault();
-    runCommand({ b: "bold", i: "italic", k: "link" }[key]);
+    runCommand({ b: "bold", i: "italic", k: "link", e: "math" }[key]);
   }
 });
 

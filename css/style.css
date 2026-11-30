@@ -332,6 +332,13 @@ footer {
   filter: invert(1);
 }
 
+/* Equations (KaTeX): a long one scrolls sideways instead of overflowing. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
 /* Draft markers. Drafts are only built by the local preview, so these never
    appear on the live site. */
 .draft-tag {

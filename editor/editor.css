@@ -572,6 +572,54 @@ details summary {
   margin-bottom: 0.75rem;
 }
 
+/* Equation dialog */
+.math-snippets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.75rem;
+}
+
+.math-snippets button {
+  min-width: 2.2rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.math-snippets button:hover {
+  background: var(--soft);
+}
+
+#math-input {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-family: ui-monospace, Menlo, monospace;
+  color: var(--ink);
+  resize: vertical;
+}
+
+.math-preview {
+  min-height: 3.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem;
+  overflow-x: auto;
+  border-radius: 7px;
+  background: var(--soft);
+  font-size: 1.1rem;
+}
+
+.math-preview.error {
+  font-size: 0.85rem;
+  color: var(--danger);
+}
+
 /* Publish dialog */
 .change-list {
   max-height: 320px;
