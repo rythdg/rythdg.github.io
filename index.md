@@ -36,7 +36,7 @@ In 2025, I played one of the most important characters in a ground breaking [TV 
 
 It is a constant battle to justify to people why I gave up this seismic career path in favour of science.
 
-Less excitingly, I was born in Mumbai, and love the beach during low tides; I used to play the guitar, can still sometimes pretend to play it; I love the idea of having an identifiable writing voice, which I hope to develop here.
+Less excitingly, I was born in Mumbai, and love the beach during low tides; I used to play the guitar, and sometimes I still pretend to play it; I love the idea of having an identifiable writing voice, which I hope to develop here.
 
 <figure class="img wide">
   <img src="/assets/img/ryth-beach.jpg" alt="Ryth at the beach at sunset">
