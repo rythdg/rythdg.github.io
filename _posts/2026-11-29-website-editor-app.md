@@ -2,7 +2,6 @@
 title: "This website, before the coffee gets cold"
 date: 2026-11-29
 tags: []
-published: false
 description: "Building to build"
 references: []
 ---
