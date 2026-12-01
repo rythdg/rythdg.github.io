@@ -5,5 +5,3 @@ tags: []
 published: false
 description: "A workshop I conducted at the AI festival at the National Centre for Biological Sciences "
 ---
-
-* remember to take photos!!! * 
